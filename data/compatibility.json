@@ -1,0 +1,1077 @@
+{
+  "schema_version": 1,
+  "data_version": "2026-12-09.1",
+  "published": "2026-12-09",
+  "publisher": "MAD",
+  "canonical": "https://mad-auto.ru/compatibility/index.html",
+  "review_kind": "documentation_review",
+  "hardware_bench_tests_performed_for_this_release": false,
+  "status_labels": {
+    "declared": "Заявлено",
+    "no": "Не заявлено / исключено источником",
+    "unknown": "Нет данных",
+    "conflict": "Требует уточнения",
+    "conditional": "При условиях"
+  },
+  "feature_labels": {
+    "dashboard": "Панель",
+    "logger": "Логгер",
+    "tuning": "Калибровка",
+    "diagnostics": "Диагностика ПК",
+    "flashing": "Запись ЭБУ",
+    "internet": "Интернет-просмотр"
+  },
+  "groups": {
+    "ecu": {
+      "label": "WiFi OBD2",
+      "canonical": "https://mad-auto.ru/compatibility/wi-fi-obd2.html",
+      "records": [
+        {
+          "id": "E01",
+          "name": "Январь 5.1 / 7.2",
+          "ecu_firmware": "TRS",
+          "physical_interface": "K-Line",
+          "data_protocol": "TRS",
+          "bridge_mode": "KWP2000; J5/7_Flash для архивной записи",
+          "pc_software": "Инжектор онлайн; Combiloader 2.1.8 для записи",
+          "notes": "Требуется именно TRS. Для «Инжектор онлайн» в исходнике COM 57600, ReadTimeout 200, ReqTimeout 20.",
+          "features": {
+            "dashboard": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "logger": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "tuning": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "diagnostics": {
+              "status": "declared",
+              "sources": [
+                "S07"
+              ],
+              "note": "Конкретная версия внешней диагностической программы не указана."
+            },
+            "flashing": {
+              "status": "conditional",
+              "sources": [
+                "S01",
+                "S08"
+              ],
+              "note": "Январь 5.1/7.2, историческая процедура Combiloader 2.1.8; файл и конфигурация должны быть подтверждены."
+            },
+            "internet": {
+              "status": "conditional",
+              "sources": [
+                "S01",
+                "S16"
+              ],
+              "note": "Только заявленный встроенный просмотр и доступный модуль; архивный минимум FW 30 / UI 10; доступность сервиса проверяется отдельно."
+            }
+          }
+        },
+        {
+          "id": "E02",
+          "name": "Январь 5.1 / 7.2",
+          "ecu_firmware": "Matrix V43",
+          "physical_interface": "K-Line",
+          "data_protocol": "Matrix",
+          "bridge_mode": "KWP2000; J5/7_Flash для архивной записи",
+          "pc_software": "ПАК «Матрица»; Combiloader 2.1.8 для записи",
+          "notes": "Для мониторинга указан Matrix V43; поддержку других выпусков проверять отдельно.",
+          "features": {
+            "dashboard": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "logger": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "tuning": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "diagnostics": {
+              "status": "declared",
+              "sources": [
+                "S07"
+              ],
+              "note": "Версия диагностического ПО не приведена."
+            },
+            "flashing": {
+              "status": "conditional",
+              "sources": [
+                "S01",
+                "S08"
+              ],
+              "note": "Архивная процедура записи, не универсальная совместимость современных загрузчиков."
+            },
+            "internet": {
+              "status": "conditional",
+              "sources": [
+                "S01",
+                "S16"
+              ],
+              "note": "Только заявленный встроенный просмотр и доступный модуль; архивный минимум FW 30 / UI 10; доступность сервиса проверяется отдельно."
+            }
+          }
+        },
+        {
+          "id": "E03",
+          "name": "Январь 5.1 / 7.2",
+          "ecu_firmware": "SmS SPT58XX / SPT5800",
+          "physical_interface": "K-Line",
+          "data_protocol": "SmSv2",
+          "bridge_mode": "KWP2000 для диагностического сеанса",
+          "pc_software": "Точная программа диагностики не указана",
+          "notes": "Таблица функций ставит «−» для записи, общая Flash-инструкция называет семейство Январь без уточнения ПО. Запись требует отдельного подтверждения.",
+          "features": {
+            "dashboard": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "logger": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "tuning": {
+              "status": "no",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "diagnostics": {
+              "status": "declared",
+              "sources": [
+                "S07"
+              ],
+              "note": "Поддержку конкретного приложения проверить отдельно."
+            },
+            "flashing": {
+              "status": "conflict",
+              "sources": [
+                "S01",
+                "S08"
+              ],
+              "note": "Частная матрица и общая инструкция расходятся по охвату; не разрешает запись."
+            },
+            "internet": {
+              "status": "conditional",
+              "sources": [
+                "S01",
+                "S16"
+              ],
+              "note": "Только заявленный встроенный просмотр и доступный модуль; архивный минимум FW 30 / UI 10; доступность сервиса проверяется отдельно."
+            }
+          }
+        },
+        {
+          "id": "E04",
+          "name": "Январь 5.1 / 7.2",
+          "ecu_firmware": "Старые прошивки SmS",
+          "physical_interface": "K-Line",
+          "data_protocol": "SmSv1",
+          "bridge_mode": "Не уточнён для конкретного комплекса",
+          "pc_software": "Не указано",
+          "notes": "Есть в перечнях встроенных протоколов; отдельной строки функций старого SmS в картинке нет.",
+          "features": {
+            "dashboard": {
+              "status": "declared",
+              "sources": [
+                "S04"
+              ],
+              "note": ""
+            },
+            "logger": {
+              "status": "declared",
+              "sources": [
+                "S05"
+              ],
+              "note": ""
+            },
+            "tuning": {
+              "status": "unknown",
+              "sources": [
+                "S04",
+                "S05"
+              ],
+              "note": "Перечень встроенных протоколов не доказывает эту функцию."
+            },
+            "diagnostics": {
+              "status": "unknown",
+              "sources": [
+                "S04",
+                "S05"
+              ],
+              "note": "Перечень встроенных протоколов не доказывает эту функцию."
+            },
+            "flashing": {
+              "status": "unknown",
+              "sources": [
+                "S04",
+                "S05"
+              ],
+              "note": "Перечень встроенных протоколов не доказывает эту функцию."
+            },
+            "internet": {
+              "status": "unknown",
+              "sources": [
+                "S04",
+                "S05"
+              ],
+              "note": "Перечень встроенных протоколов не доказывает эту функцию."
+            }
+          }
+        },
+        {
+          "id": "E05",
+          "name": "Январь 5.1 / 7.2",
+          "ecu_firmware": "Общий диагностический пакет Euro2",
+          "physical_interface": "K-Line",
+          "data_protocol": "Euro2",
+          "bridge_mode": "Не уточнён для конкретной версии ПО",
+          "pc_software": "Не указано",
+          "notes": "Декодирование может различаться между прошивками; это не универсальная строка всех ЭБУ Euro2.",
+          "features": {
+            "dashboard": {
+              "status": "declared",
+              "sources": [
+                "S04",
+                "S05"
+              ],
+              "note": ""
+            },
+            "logger": {
+              "status": "declared",
+              "sources": [
+                "S04",
+                "S05"
+              ],
+              "note": ""
+            },
+            "tuning": {
+              "status": "unknown",
+              "sources": [
+                "S04",
+                "S05"
+              ],
+              "note": ""
+            },
+            "diagnostics": {
+              "status": "unknown",
+              "sources": [
+                "S04",
+                "S05"
+              ],
+              "note": ""
+            },
+            "flashing": {
+              "status": "unknown",
+              "sources": [
+                "S04",
+                "S05"
+              ],
+              "note": ""
+            },
+            "internet": {
+              "status": "unknown",
+              "sources": [
+                "S04",
+                "S05"
+              ],
+              "note": ""
+            }
+          }
+        },
+        {
+          "id": "E06",
+          "name": "Абит Корвет / M11",
+          "ecu_firmware": "Поддерживаемый пакет Абит",
+          "physical_interface": "K-Line",
+          "data_protocol": "Abit",
+          "bridge_mode": "KWP2000",
+          "pc_software": "ПО калибровки Абит; точная версия не приведена",
+          "notes": "Не переносить поддержку по K-Line на строку ADLM/CAN.",
+          "features": {
+            "dashboard": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "logger": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "tuning": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "diagnostics": {
+              "status": "declared",
+              "sources": [
+                "S07"
+              ],
+              "note": ""
+            },
+            "flashing": {
+              "status": "no",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "internet": {
+              "status": "conditional",
+              "sources": [
+                "S01",
+                "S16"
+              ],
+              "note": "Только заявленный встроенный просмотр и доступный модуль; архивный минимум FW 30 / UI 10; доступность сервиса проверяется отдельно."
+            }
+          }
+        },
+        {
+          "id": "E07",
+          "name": "Абит",
+          "ecu_firmware": "Выдача параметров ADLM",
+          "physical_interface": "CAN",
+          "data_protocol": "ADLM",
+          "bridge_mode": "Не требуется для встроенной панели; LAWICEL — другая задача",
+          "pc_software": "Встроенный Dashboard",
+          "notes": "Dashboard/CAN указан явно. Таблица функций не разделяет шины; остальные возможности по CAN из неё не выводятся.",
+          "features": {
+            "dashboard": {
+              "status": "declared",
+              "sources": [
+                "S03",
+                "S04"
+              ],
+              "note": ""
+            },
+            "logger": {
+              "status": "unknown",
+              "sources": [
+                "S03",
+                "S04"
+              ],
+              "note": ""
+            },
+            "tuning": {
+              "status": "unknown",
+              "sources": [
+                "S03",
+                "S04"
+              ],
+              "note": ""
+            },
+            "diagnostics": {
+              "status": "unknown",
+              "sources": [
+                "S03",
+                "S04"
+              ],
+              "note": ""
+            },
+            "flashing": {
+              "status": "unknown",
+              "sources": [
+                "S03",
+                "S04"
+              ],
+              "note": ""
+            },
+            "internet": {
+              "status": "unknown",
+              "sources": [
+                "S03",
+                "S04"
+              ],
+              "note": ""
+            }
+          }
+        },
+        {
+          "id": "E08",
+          "name": "IPAC",
+          "ecu_firmware": "ПО IPAC",
+          "physical_interface": "K-Line",
+          "data_protocol": "IPAC",
+          "bridge_mode": "Точное имя режима Bridge не указано",
+          "pc_software": "Комплекс IPAC; версия не указана",
+          "notes": "Не считать старый pacMAN_OLT автоматически режимом IPAC.",
+          "features": {
+            "dashboard": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "logger": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "tuning": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "diagnostics": {
+              "status": "unknown",
+              "sources": [
+                "S01",
+                "S04"
+              ],
+              "note": "Удалённый встроенный просмотр не равен диагностике любой программой ПК."
+            },
+            "flashing": {
+              "status": "no",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "internet": {
+              "status": "conditional",
+              "sources": [
+                "S01",
+                "S16"
+              ],
+              "note": "Только заявленный встроенный просмотр и доступный модуль; архивный минимум FW 30 / UI 10; доступность сервиса проверяется отдельно."
+            }
+          }
+        },
+        {
+          "id": "E09",
+          "name": "М73",
+          "ecu_firmware": "j73s / J73 (Sceptic)",
+          "physical_interface": "K-Line",
+          "data_protocol": "j73s",
+          "bridge_mode": "KWP2000",
+          "pc_software": "ПО настройки j73s; версия не приведена",
+          "notes": "Не распространяется на произвольное штатное ПО М73.",
+          "features": {
+            "dashboard": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "logger": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "tuning": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "diagnostics": {
+              "status": "declared",
+              "sources": [
+                "S07"
+              ],
+              "note": ""
+            },
+            "flashing": {
+              "status": "no",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "internet": {
+              "status": "conditional",
+              "sources": [
+                "S01",
+                "S16"
+              ],
+              "note": "Только заявленный встроенный просмотр и доступный модуль; архивный минимум FW 30 / UI 10; доступность сервиса проверяется отдельно."
+            }
+          }
+        },
+        {
+          "id": "E10",
+          "name": "М73",
+          "ecu_firmware": "ПАК «Орион»",
+          "physical_interface": "K-Line",
+          "data_protocol": "Orion",
+          "bridge_mode": "Уточнить для Орион",
+          "pc_software": "ПАК «Орион»; точная версия не приведена",
+          "notes": "Таблица нижнего уровня указывает Megasquirt 3 (Орион), общая инструкция М73 называет KWP2000. Не выбирать режим по одному названию М73.",
+          "features": {
+            "dashboard": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "logger": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "tuning": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "diagnostics": {
+              "status": "conflict",
+              "sources": [
+                "S03",
+                "S07"
+              ],
+              "note": "Неясен точный режим Bridge для Orion."
+            },
+            "flashing": {
+              "status": "no",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "internet": {
+              "status": "conditional",
+              "sources": [
+                "S01",
+                "S16"
+              ],
+              "note": "Только заявленный встроенный просмотр и доступный модуль; архивный минимум FW 30 / UI 10; доступность сервиса проверяется отдельно."
+            }
+          }
+        },
+        {
+          "id": "E11",
+          "name": "Bosch 7.9.7+",
+          "ecu_firmware": "j79s / J79 (Sceptic)",
+          "physical_interface": "K-Line",
+          "data_protocol": "j79s",
+          "bridge_mode": "KWP2000",
+          "pc_software": "ПО настройки j79s; версия не приведена",
+          "notes": "Архив ссылается на data_J73.pdf и для J79; отдельная таблица J79 отсутствует.",
+          "features": {
+            "dashboard": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "logger": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "tuning": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "diagnostics": {
+              "status": "declared",
+              "sources": [
+                "S07"
+              ],
+              "note": ""
+            },
+            "flashing": {
+              "status": "no",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "internet": {
+              "status": "conditional",
+              "sources": [
+                "S01",
+                "S16"
+              ],
+              "note": "Только заявленный встроенный просмотр и доступный модуль; архивный минимум FW 30 / UI 10; доступность сервиса проверяется отдельно."
+            }
+          }
+        },
+        {
+          "id": "E12",
+          "name": "SPTronic (SmS Soft)",
+          "ecu_firmware": "ADLM",
+          "physical_interface": "CAN",
+          "data_protocol": "ADLM",
+          "bridge_mode": "Встроенная панель; режим Bridge для настройки не заявлен",
+          "pc_software": "Встроенный Dashboard",
+          "notes": "Отдельный положительный знак интернет-диагностики в матрице не означает поддержку Logger.",
+          "features": {
+            "dashboard": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "logger": {
+              "status": "no",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "tuning": {
+              "status": "no",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "diagnostics": {
+              "status": "unknown",
+              "sources": [
+                "S01"
+              ],
+              "note": "PC-диагностика отдельно не описана."
+            },
+            "flashing": {
+              "status": "no",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "internet": {
+              "status": "conditional",
+              "sources": [
+                "S01",
+                "S16"
+              ],
+              "note": "Только заявленный встроенный просмотр и доступный модуль; архивный минимум FW 30 / UI 10; доступность сервиса проверяется отдельно."
+            }
+          }
+        },
+        {
+          "id": "E13",
+          "name": "Микас 7.1",
+          "ecu_firmware": "ПАК MOlt / MOLT",
+          "physical_interface": "K-Line",
+          "data_protocol": "Mikas7",
+          "bridge_mode": "Точное имя режима Bridge уточнить",
+          "pc_software": "ПАК MOlt; версия не приведена",
+          "notes": "Запись отмечена в картинке, но процедуры и загрузчика для Микас нет. До их подтверждения не применять инструкцию Январь.",
+          "features": {
+            "dashboard": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "logger": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "tuning": {
+              "status": "declared",
+              "sources": [
+                "S01"
+              ],
+              "note": ""
+            },
+            "diagnostics": {
+              "status": "unknown",
+              "sources": [
+                "S04",
+                "S05"
+              ],
+              "note": "Встроенный пакет известен; конкретная PC-программа не указана."
+            },
+            "flashing": {
+              "status": "conditional",
+              "sources": [
+                "S01",
+                "S08"
+              ],
+              "note": "Заявлено в таблице; отдельная применимая процедура не предоставлена. Не готовый сценарий записи."
+            },
+            "internet": {
+              "status": "conditional",
+              "sources": [
+                "S01",
+                "S16"
+              ],
+              "note": "Только заявленный встроенный просмотр и доступный модуль; архивный минимум FW 30 / UI 10; доступность сервиса проверяется отдельно."
+            }
+          }
+        },
+        {
+          "id": "E14",
+          "name": "pacMAN",
+          "ecu_firmware": "Старая реализация",
+          "physical_interface": "K-Line (по схеме комплекса)",
+          "data_protocol": "Не указан",
+          "bridge_mode": "pacMAN_OLT",
+          "pc_software": "Старая оболочка pacMAN: USB-FTDI / Bluetooth v1 / USB-PL2303",
+          "notes": "Историческая инструкция; не переносить на IPAC и другие реализации.",
+          "features": {
+            "dashboard": {
+              "status": "unknown",
+              "sources": [
+                "S06"
+              ],
+              "note": ""
+            },
+            "logger": {
+              "status": "unknown",
+              "sources": [
+                "S06"
+              ],
+              "note": ""
+            },
+            "tuning": {
+              "status": "declared",
+              "sources": [
+                "S06"
+              ],
+              "note": ""
+            },
+            "diagnostics": {
+              "status": "unknown",
+              "sources": [
+                "S06"
+              ],
+              "note": ""
+            },
+            "flashing": {
+              "status": "unknown",
+              "sources": [
+                "S06"
+              ],
+              "note": ""
+            },
+            "internet": {
+              "status": "unknown",
+              "sources": [
+                "S06"
+              ],
+              "note": ""
+            }
+          }
+        }
+      ]
+    },
+    "dsg": {
+      "label": "CAN DSG Controller",
+      "canonical": "https://mad-auto.ru/compatibility/can-dsg.html",
+      "records": [
+        {
+          "id": "D01",
+          "name": "DQ250 (02E)",
+          "platform": "PQ",
+          "status": "declared",
+          "notes": "В руководстве указана поддержка семейства PQ. Примеры номеров в справочнике: 02E927770AL и 02E927770AM. Сверьте полный аппаратный номер и ПО мехатроника.",
+          "sources": [
+            "DSG01",
+            "DSG02"
+          ]
+        },
+        {
+          "id": "D02",
+          "name": "DQ200 (0AM)",
+          "platform": "PQ",
+          "status": "declared",
+          "notes": "В руководстве указана поддержка семейства PQ. Сверьте код коробки, полный номер мехатроника и версию ПО.",
+          "sources": [
+            "DSG01",
+            "DSG03"
+          ]
+        },
+        {
+          "id": "D03",
+          "name": "DQ250 / DQ200",
+          "platform": "MQB",
+          "status": "no",
+          "notes": "Версии MQB исключены из области поддержки. Проверьте полную маркировку: префикс детали сам по себе не определяет платформу.",
+          "sources": [
+            "DSG01",
+            "DSG02",
+            "DSG03"
+          ]
+        },
+        {
+          "id": "D04",
+          "name": "DQ500 / DL501",
+          "platform": "—",
+          "status": "unknown",
+          "notes": "В руководстве нет результатов испытаний с этими коробками.",
+          "sources": [
+            "DSG01"
+          ]
+        }
+      ]
+    },
+    "afr": {
+      "label": "Wi‑Fi AFR",
+      "canonical": "https://mad-auto.ru/compatibility/wi-fi-afr.html",
+      "records": [
+        {
+          "id": "A01",
+          "name": "Innovate LC-1",
+          "digital_mode": "Innovate",
+          "analog_mode": "Analog; выбрать характеристику реального выхода",
+          "notes": "Проверить цифровой кабель или характеристику аналогового выхода конкретной модификации.",
+          "digital": {
+            "status": "declared",
+            "sources": [
+              "S02"
+            ],
+            "note": ""
+          },
+          "analog": {
+            "status": "declared",
+            "sources": [
+              "S02"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "A02",
+          "name": "Innovate LC-2",
+          "digital_mode": "Innovate",
+          "analog_mode": "Analog; выбрать характеристику реального выхода",
+          "notes": "Проверить цифровой кабель или характеристику аналогового выхода конкретной модификации.",
+          "digital": {
+            "status": "declared",
+            "sources": [
+              "S02"
+            ],
+            "note": ""
+          },
+          "analog": {
+            "status": "declared",
+            "sources": [
+              "S02"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "A03",
+          "name": "Innovate LM-1",
+          "digital_mode": "Innovate",
+          "analog_mode": "Analog; выбрать характеристику реального выхода",
+          "notes": "Проверить цифровой кабель или характеристику аналогового выхода конкретной модификации.",
+          "digital": {
+            "status": "declared",
+            "sources": [
+              "S02"
+            ],
+            "note": ""
+          },
+          "analog": {
+            "status": "declared",
+            "sources": [
+              "S02"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "A04",
+          "name": "Innovate LM-2",
+          "digital_mode": "Innovate",
+          "analog_mode": "Analog; выбрать характеристику реального выхода",
+          "notes": "Проверить цифровой кабель или характеристику аналогового выхода конкретной модификации.",
+          "digital": {
+            "status": "declared",
+            "sources": [
+              "S02"
+            ],
+            "note": ""
+          },
+          "analog": {
+            "status": "declared",
+            "sources": [
+              "S02"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "A05",
+          "name": "Innovate MTX-L",
+          "digital_mode": "Innovate",
+          "analog_mode": "Analog; выбрать характеристику реального выхода",
+          "notes": "Проверить цифровой кабель или характеристику аналогового выхода конкретной модификации.",
+          "digital": {
+            "status": "declared",
+            "sources": [
+              "S02"
+            ],
+            "note": ""
+          },
+          "analog": {
+            "status": "declared",
+            "sources": [
+              "S02"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "A06",
+          "name": "ALC-1",
+          "digital_mode": "Innovate",
+          "analog_mode": "Analog; выбрать характеристику реального выхода",
+          "notes": "Проверить цифровой кабель или характеристику аналогового выхода конкретной модификации.",
+          "digital": {
+            "status": "declared",
+            "sources": [
+              "S02"
+            ],
+            "note": ""
+          },
+          "analog": {
+            "status": "declared",
+            "sources": [
+              "S02"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "id": "A07",
+          "name": "AEM Uego",
+          "digital_mode": "Не заявлен",
+          "analog_mode": "Analog; выбрать характеристику реального выхода",
+          "notes": "Название AEM Uego взято из архива: цифровой вход отмечен «−»; это не утверждение обо всех нынешних изделиях AEM.",
+          "digital": {
+            "status": "no",
+            "sources": [
+              "S02"
+            ],
+            "note": ""
+          },
+          "analog": {
+            "status": "declared",
+            "sources": [
+              "S02"
+            ],
+            "note": ""
+          }
+        }
+      ]
+    }
+  },
+  "sources": {
+    "DSG01": {
+      "title": "Руководство CAN DSG Controller, общие сведения",
+      "url": "https://mad-auto.ru/doc_can_dsg_controller/ru/"
+    },
+    "DSG02": {
+      "title": "Руководство DQ250 (02E), коды и номера мехатроников",
+      "url": "https://mad-auto.ru/doc_can_dsg_controller/ru/equipment/dq250.html"
+    },
+    "DSG03": {
+      "title": "Руководство DQ200 (0AM), коды и номера мехатроников",
+      "url": "https://mad-auto.ru/doc_can_dsg_controller/ru/equipment/dq200.html"
+    },
+    "S01": {
+      "title": "Матрица функций ЭБУ из архива",
+      "url": "https://mad-auto.ru/compatibility/evidence/complexes.png",
+      "sha256": "b03689ddf53743bc200683b055be27d73773155fd783f473d46ebbea500656a8"
+    },
+    "S02": {
+      "title": "Матрица входов ШДК из архива",
+      "url": "https://mad-auto.ru/compatibility/evidence/afr_complexes.png",
+      "sha256": "972c0a476a07009c5da257dc641588b0013e439fa5f76a5c5bc9d27e8c4243c7"
+    },
+    "S03": {
+      "title": "Протоколы нижнего уровня из архива",
+      "url": "https://mad-auto.ru/compatibility/evidence/protocols.png",
+      "sha256": "126823414a3269d9800e95e60810eb7e7ef360380b787e8256da79836c35fc62"
+    },
+    "S04": {
+      "title": "Исходный перечень протоколов Dashboard",
+      "url": "https://mad-auto.ru/doc_wifi_adapters/virtualnaja_pribornaja_panel/index.html"
+    },
+    "S05": {
+      "title": "Исходный перечень протоколов Logger",
+      "url": "https://mad-auto.ru/doc_wifi_adapters/logger_parametrov_ebu/index.html"
+    },
+    "S06": {
+      "title": "Онлайн-калибровка — исходная инструкция",
+      "url": "https://mad-auto.ru/doc_wifi_adapters/svjaz_pk_s_ebu_po_wifi/«onlajn»_kalibrovka_ebu/index.html"
+    },
+    "S07": {
+      "title": "Диагностика ПК — исходная инструкция",
+      "url": "https://mad-auto.ru/doc_wifi_adapters/svjaz_pk_s_ebu_po_wifi/diagnostika/index.html"
+    },
+    "S08": {
+      "title": "Запись ЭБУ — исходная инструкция",
+      "url": "https://mad-auto.ru/doc_wifi_adapters/svjaz_pk_s_ebu_po_wifi/chtenie_i_zapis_po/index.html"
+    },
+    "S16": {
+      "title": "Интернет-диагностика — исходные требования",
+      "url": "https://mad-auto.ru/doc_wifi_adapters/internet_diagnostika/nastrojka/index.html"
+    }
+  }
+}
